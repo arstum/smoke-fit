@@ -1,0 +1,8 @@
+{
+  "name": "smokefit",
+  "description": "极简暗黑科技风 DIY 烟油配方与精确配比计算器（Android 15 / arm64-v8a）",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

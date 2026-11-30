@@ -1,0 +1,110 @@
+name: Release APK Build & Publish
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: 'Release tag name (e.g. v1.0.0)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Build arm64-v8a Release APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK 36 & Build Tools 36.0.0
+        run: |
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Set up Gradle 9.3.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
+
+      - name: Prepare base debug.keystore if absent
+        run: |
+          if [ ! -f debug.keystore ] && [ -f debug.keystore.base64 ]; then
+            base64 -d debug.keystore.base64 > debug.keystore
+          fi
+
+      - name: Run unit & Robolectric tests
+        run: gradle :app:testDebugUnitTest --no-daemon
+
+      - name: Build arm64-v8a Release APK
+        run: gradle :app:assembleRelease --no-daemon
+
+      - name: Sign & verify Release APK
+        id: sign_apk
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || secrets.KEYSTORE_PASSWORD }}
+        run: |
+          TAG="${{ github.event.inputs.tag_name }}"
+          if [ -z "$TAG" ]; then
+            TAG="${GITHUB_REF_NAME:-v1.0.0}"
+          fi
+          RAW_APK="app/build/outputs/apk/release/app-release.apk"
+          OUT_DIR="build/release-apks"
+          mkdir -p "$OUT_DIR"
+          FINAL_APK="${OUT_DIR}/smokefit-${TAG}-arm64-v8a.apk"
+
+          APKSIGNER="$(find "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools" -name apksigner | sort -V | tail -n 1)"
+
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > release.keystore
+            "$APKSIGNER" sign \
+              --ks release.keystore \
+              --ks-pass "env:KEYSTORE_PASSWORD" \
+              --ks-key-alias "$KEY_ALIAS" \
+              --key-pass "env:KEY_PASSWORD" \
+              --out "$FINAL_APK" \
+              "$RAW_APK"
+            rm -f release.keystore
+          else
+            echo "::warning::KEYSTORE_BASE64 secret not set; attaching build-signed APK."
+            cp "$RAW_APK" "$FINAL_APK"
+          fi
+
+          if [ -n "$APKSIGNER" ]; then
+            "$APKSIGNER" verify --print-certs "$FINAL_APK"
+          fi
+
+          echo "apk_path=$FINAL_APK" >> "$GITHUB_OUTPUT"
+          echo "release_tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Upload APK workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: smokefit-arm64-v8a-apk
+          path: ${{ steps.sign_apk.outputs.apk_path }}
+
+      - name: Create GitHub Release & attach APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.sign_apk.outputs.release_tag }}
+          name: smokefit ${{ steps.sign_apk.outputs.release_tag }}
+          generate_release_notes: true
+          files: ${{ steps.sign_apk.outputs.apk_path }}

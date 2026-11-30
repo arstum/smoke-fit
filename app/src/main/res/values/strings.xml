@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">smokefit</string>
+    <string name="app_subtitle">ARM64-V8A • ANDROID 15</string>
+
+    <!-- Navigation -->
+    <string name="nav_calculator">配比计算器</string>
+    <string name="nav_recipes">烟油配方</string>
+
+    <!-- Actions -->
+    <string name="action_add">新建配方</string>
+    <string name="action_add_flavor">添加香精</string>
+    <string name="action_save_as_recipe">存为配方</string>
+    <string name="action_load_to_calculator">载入计算器</string>
+    <string name="action_export_pdf">导出 PDF</string>
+    <string name="action_share_pdf">分享 PDF</string>
+    <string name="action_delete">删除</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_confirm">确认</string>
+    <string name="action_save">保存</string>
+    <string name="action_back">返回</string>
+    <string name="action_reset">重置参数</string>
+    <string name="action_choose_image">选择图片</string>
+    <string name="action_remove_image">移除图片</string>
+
+    <!-- Calculator -->
+    <string name="calc_section_readout">实时精密配比输出</string>
+    <string name="calc_section_params">核心配比参数</string>
+    <string name="calc_section_flavors">香精风味矩阵</string>
+    <string name="calc_total_volume_ml">目标总量 (ml)</string>
+    <string name="calc_nicotine_base_mg">尼古丁母液浓度 (mg/ml)</string>
+    <string name="calc_target_nicotine_mg">目标尼古丁浓度 (mg/ml)</string>
+    <string name="calc_pg_share_pct">PG 比例 (%)</string>
+    <string name="calc_vg_share_pct">VG 比例 (%)</string>
+    <string name="calc_water_pct">纯水 / 稀释液 (%)</string>
+    <string name="calc_flavor_total_pct">香精总占比 (%)</string>
+    <string name="calc_clean_pg_vg">无尼古丁 PG/VG 基液</string>
+    <string name="calc_clean_pg_detail">纯 PG 用量</string>
+    <string name="calc_clean_vg_detail">纯 VG 用量</string>
+    <string name="calc_nic_base_result">尼古丁母液</string>
+    <string name="calc_flavors_result">香精合计</string>
+    <string name="calc_water_result">纯水 / 稀释液</string>
+    <string name="calc_base_total_result">基液总计</string>
+    <string name="calc_pct_suffix">%1$s%% 总量</string>
+    <string name="calc_warning_exceeded">配比异常：香精、纯水与尼古丁母液总体积已超过目标总量 100%%</string>
+    <string name="calc_warning_pg_vg">提示：PG + VG 比例合计为 %1$s%%（建议合计 100%%）</string>
+    <string name="calc_preset_ratios">快捷比例</string>
+    <string name="calc_no_flavors">暂未添加具体香精，使用默认香精总占比或点击上方“添加香精”</string>
+    <string name="calc_linked_badge">当前关联：%1$s</string>
+
+    <!-- Recipes -->
+    <string name="recipes_search_hint">搜索配方名称、香精或备注…</string>
+    <string name="recipes_empty">暂无烟油配方。\n点击右下角 + 新建配方，或从计算器直接保存配比。</string>
+    <string name="recipes_select_prompt">请从左侧列表选择一个烟油配方以查看或编辑详情</string>
+    <string name="recipe_default_name">新配方</string>
+    <string name="recipe_name_label">配方名称</string>
+    <string name="recipe_steep_days">建议醒油天数 (天)</string>
+    <string name="recipe_rating">风味评分</string>
+    <string name="recipe_notes">调配备注 / 口感记录</string>
+    <string name="recipe_photo">配方封面图</string>
+    <string name="recipe_flavors_title">香精成分</string>
+    <string name="flavor_name_label">香精名称</string>
+    <string name="flavor_pct_label">添加比例 (%)</string>
+    <string name="flavor_default_name">香精</string>
+    <string name="recipe_summary_line">%1$sml • %2$smg • PG/VG %3$s/%4$s</string>
+    <string name="recipe_steep_badge">醒油 %1$s 天</string>
+
+    <!-- Dialogs & Feedback -->
+    <string name="dialog_save_recipe_title">保存为烟油配方</string>
+    <string name="dialog_confirm_delete_recipe">确定要删除配方“%1$s”吗？此操作无法撤销。</string>
+    <string name="dialog_confirm_delete_image">确定要移除该配方封面图吗？</string>
+    <string name="msg_recipe_saved">已保存配方：%1$s</string>
+    <string name="msg_recipe_loaded">已将“%1$s”载入配比计算器</string>
+    <string name="msg_pdf_exported">配方单 PDF 已保存</string>
+    <string name="msg_export_failed">导出失败：%1$s</string>
+
+    <!-- PDF Export -->
+    <string name="pdf_header_tag">SMOKEFIT LAB • DIY E-LIQUID FORMULA</string>
+    <string name="pdf_intro">配制 %1$sml「%2$s」所需原料明细如下：</string>
+    <string name="pdf_meta_line">目标尼古丁：%1$s mg/ml  •  PG/VG：%2$s/%3$s  •  醒油：%4$s 天</string>
+</resources>

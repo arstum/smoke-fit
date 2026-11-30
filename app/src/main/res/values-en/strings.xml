@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">smokefit</string>
+    <string name="app_subtitle">ARM64-V8A • ANDROID 15</string>
+
+    <!-- Navigation -->
+    <string name="nav_calculator">Calculator</string>
+    <string name="nav_recipes">Recipes</string>
+
+    <!-- Actions -->
+    <string name="action_add">New Recipe</string>
+    <string name="action_add_flavor">Add Flavor</string>
+    <string name="action_save_as_recipe">Save Recipe</string>
+    <string name="action_load_to_calculator">Load to Calculator</string>
+    <string name="action_export_pdf">Export PDF</string>
+    <string name="action_share_pdf">Share PDF</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_save">Save</string>
+    <string name="action_back">Back</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_choose_image">Pick Photo</string>
+    <string name="action_remove_image">Remove</string>
+
+    <!-- Calculator -->
+    <string name="calc_section_readout">Precision Mixing Output</string>
+    <string name="calc_section_params">Mixing Parameters</string>
+    <string name="calc_section_flavors">Flavor Matrix</string>
+    <string name="calc_total_volume_ml">Target Volume (ml)</string>
+    <string name="calc_nicotine_base_mg">Nicotine Base (mg/ml)</string>
+    <string name="calc_target_nicotine_mg">Target Nicotine (mg/ml)</string>
+    <string name="calc_pg_share_pct">PG Ratio (%)</string>
+    <string name="calc_vg_share_pct">VG Ratio (%)</string>
+    <string name="calc_water_pct">Water / Diluent (%)</string>
+    <string name="calc_flavor_total_pct">Total Flavor (%)</string>
+    <string name="calc_clean_pg_vg">Zero-Nicotine Base (PG/VG)</string>
+    <string name="calc_clean_pg_detail">Clean PG</string>
+    <string name="calc_clean_vg_detail">Clean VG</string>
+    <string name="calc_nic_base_result">Nicotine Base</string>
+    <string name="calc_flavors_result">Total Flavoring</string>
+    <string name="calc_water_result">Water / Diluent</string>
+    <string name="calc_base_total_result">Combined Base</string>
+    <string name="calc_pct_suffix">%1$s%% total</string>
+    <string name="calc_warning_exceeded">Volume exceeded: flavors, water, and nicotine base exceed 100%% of target volume.</string>
+    <string name="calc_warning_pg_vg">Note: PG + VG sum is %1$s%% (recommended 100%%).</string>
+    <string name="calc_preset_ratios">Presets</string>
+    <string name="calc_no_flavors">No individual flavors added yet. Tap Add Flavor or adjust total flavor %.</string>
+    <string name="calc_linked_badge">Linked: %1$s</string>
+
+    <!-- Recipes -->
+    <string name="recipes_search_hint">Search recipe name, flavor, or notes…</string>
+    <string name="recipes_empty">No e-liquid recipes yet.\nTap + to create one or save directly from the Calculator.</string>
+    <string name="recipes_select_prompt">Select a recipe from the list to view or edit details</string>
+    <string name="recipe_default_name">New Recipe</string>
+    <string name="recipe_name_label">Recipe Name</string>
+    <string name="recipe_steep_days">Steep Time (Days)</string>
+    <string name="recipe_rating">Rating</string>
+    <string name="recipe_notes">Mixing Notes</string>
+    <string name="recipe_photo">Recipe Photo</string>
+    <string name="recipe_flavors_title">Flavor Ingredients</string>
+    <string name="flavor_name_label">Flavor Name</string>
+    <string name="flavor_pct_label">Share (%)</string>
+    <string name="flavor_default_name">Flavor</string>
+    <string name="recipe_summary_line">%1$sml • %2$smg • PG/VG %3$s/%4$s</string>
+    <string name="recipe_steep_badge">Steep %1$sd</string>
+
+    <!-- Dialogs & Feedback -->
+    <string name="dialog_save_recipe_title">Save as Recipe</string>
+    <string name="dialog_confirm_delete_recipe">Delete recipe \"%1$s\"? This cannot be undone.</string>
+    <string name="dialog_confirm_delete_image">Remove this recipe photo?</string>
+    <string name="msg_recipe_saved">Saved recipe: %1$s</string>
+    <string name="msg_recipe_loaded">Loaded \"%1$s\" into calculator</string>
+    <string name="msg_pdf_exported">Recipe PDF saved</string>
+    <string name="msg_export_failed">Export failed: %1$s</string>
+
+    <!-- PDF Export -->
+    <string name="pdf_header_tag">SMOKEFIT LAB • DIY E-LIQUID FORMULA</string>
+    <string name="pdf_intro">Ingredients required for %1$sml of %2$s:</string>
+    <string name="pdf_meta_line">Target Nicotine: %1$s mg/ml  •  PG/VG: %2$s/%3$s  •  Steep: %4$s d</string>
+</resources>
